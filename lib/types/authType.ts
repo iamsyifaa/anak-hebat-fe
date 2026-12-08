@@ -20,6 +20,12 @@ export interface AuthenticatedUser {
   // URL foto terproteksi dari backend (null/kosong = belum ada foto).
   // Jangan dipasang di <img>; ambil lewat useProtectedAvatar.
   photoUrl?: string;
+  // Status premium dari GET /auth/me (Tugas FE v1.7, DRAF). premium_until =
+  // masa berlaku efektif dari tiga tingkat (siswa, kelas, sekolah), format
+  // UTC dari backend. Field tidak ada dianggap non-premium. Hanya untuk
+  // tampilan: penegakan aturan ada di backend.
+  isPremium?: boolean;
+  premiumUntil?: string;
 }
 
 export interface StudentPasswordLoginPayload {

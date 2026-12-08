@@ -89,6 +89,9 @@ export const mapMeUser = (raw: unknown): AuthenticatedUser => {
     // (fetch -> blob). Bernilai null bila siswa belum punya foto.
     photoUrl: toStr(pick(me, "photo") ?? pick(student, "photo")) || undefined,
     avatarUrl: undefined,
+    // Status premium hanya dibaca dari backend. Tidak ada field = non-premium.
+    isPremium: pick(me, "is_premium") === true,
+    premiumUntil: toStr(pick(me, "premium_until")) || undefined,
   };
 };
 

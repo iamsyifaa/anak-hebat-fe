@@ -51,6 +51,17 @@ export const restoreSession = createAsyncThunk<AuthResult>(
   },
 );
 
+// Segarkan status premium dari GET /auth/me tanpa login ulang (mis. setelah
+// kembali dari halaman bayar). Hanya mengubah field premium; gagal = diam,
+// status lama dipertahankan.
+export const refreshPremiumStatus = createAsyncThunk<{
+  isPremium: boolean;
+  premiumUntil?: string;
+}>("auth/refreshPremiumStatus", async () => {
+  const user = await fetchCurrentUserApi();
+  return { isPremium: user.isPremium === true, premiumUntil: user.premiumUntil };
+});
+
 const authSlice = createSlice({
   name: "auth",
   initialState,
@@ -105,6 +116,11 @@ const authSlice = createSlice({
       })
       .addCase(restoreSession.rejected, (state) => {
         state.restoring = false;
+      })
+      .addCase(refreshPremiumStatus.fulfilled, (state, action) => {
+        if (!state.user) return;
+        state.user.isPremium = action.payload.isPremium;
+        state.user.premiumUntil = action.payload.premiumUntil;
       });
   },
 });
