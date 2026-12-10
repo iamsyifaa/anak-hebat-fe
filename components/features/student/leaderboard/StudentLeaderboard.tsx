@@ -10,11 +10,10 @@ import {
 } from "@/redux/features/student/leaderboard/leaderboardSlice";
 import { AppDispatch, RootState } from "@/redux/store";
 import { LeaderboardScope } from "@/lib/types/studentDashboard";
-import PremiumLockedPanel from "@/components/features/premium/PremiumLockedPanel";
 
 function StudentLeaderboard() {
   const dispatch = useDispatch<AppDispatch>();
-  const { data, loading, error, scope, locked } = useSelector(
+  const { data, loading, error, scope } = useSelector(
     (state: RootState) => state.studentLeaderboard,
   );
 
@@ -30,18 +29,17 @@ function StudentLeaderboard() {
 
   return (
     <StudentDashboardShell headerMode="profile-only">
-      {locked && <PremiumLockedPanel featureName="Papan Juara" />}
-      {loading && !data && !locked && (
+      {loading && !data && (
         <div className="grid min-h-[60vh] place-items-center text-base font-bold text-slate-500">
           Memuat papan juara...
         </div>
       )}
-      {error && !data && !locked && (
+      {error && !data && (
         <div className="rounded-2xl bg-white p-6 text-base font-bold text-red-600">
           {error}
         </div>
       )}
-      {data && !locked && (
+      {data && (
         <StudentLeaderboardContent
           data={data}
           scope={scope}

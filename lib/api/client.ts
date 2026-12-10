@@ -198,16 +198,6 @@ export async function apiRequest<T>(
   };
 }
 
-// 403 dengan error.code = premium_required: fitur hanya untuk siswa premium.
-// Bukan galat dan bukan logout; tampilkan layar "Fitur premium". Kode ini
-// terpisah dari forbidden biasa, jadi periksa code, bukan hanya status 403.
-export const isPremiumRequired = (error: unknown) =>
-  (error instanceof ApiError && error.status === 403 && error.code === "premium_required") ||
-  (typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "premium_required");
-
 // 429 = kena rate limit (error.code rate_limit_exceeded). Jangan retry
 // otomatis: tampilkan pesan dan nonaktifkan tombol sementara.
 export const isRateLimited = (error: unknown) =>

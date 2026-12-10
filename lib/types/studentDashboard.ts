@@ -14,9 +14,7 @@ export interface StudentSummary {
   className: string;
   schoolName: string;
   avatarUrl: string;
-  // null = disembunyikan untuk siswa non-premium (jangan tampil sebagai
-  // "null" atau 0).
-  points: number | null;
+  points: number;
   exp: number;
   level: number;
   levelLabel: string;

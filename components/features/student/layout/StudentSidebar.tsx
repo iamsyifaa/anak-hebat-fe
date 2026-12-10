@@ -3,26 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { IconType } from "react-icons";
-import { usePremium } from "@/hook/usePremium";
 import {
   HiHome,
-  HiOutlineLockClosed,
   HiOutlineBookOpen,
   HiOutlineChartBar,
   HiOutlineUser,
 } from "react-icons/hi2";
 
-export interface NavItem {
-  href: string;
-  label: string;
-  icon: IconType;
-  exact: boolean;
-  // Hanya untuk siswa premium: tampilkan ikon gembok bila non-premium.
-  premium?: boolean;
-}
-
-export const NAV_ITEMS: readonly NavItem[] = [
+export const NAV_ITEMS = [
   { href: "/dashboard/student", label: "Beranda", icon: HiHome, exact: true },
   {
     href: "/dashboard/student/recap",
@@ -35,7 +23,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Papan Juara",
     icon: HiOutlineChartBar,
     exact: false,
-    premium: true,
   },
   {
     href: "/dashboard/student/profile",
@@ -43,11 +30,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: HiOutlineUser,
     exact: false,
   },
-];
+] as const;
 
 function StudentSidebar() {
   const pathname = usePathname();
-  const { isPremium } = usePremium();
 
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname.startsWith(href);
@@ -83,12 +69,6 @@ function StudentSidebar() {
             >
               <Icon className="h-4 w-4 shrink-0" />
               <span>{item.label}</span>
-              {item.premium && !isPremium && (
-                <HiOutlineLockClosed
-                  aria-label="Fitur premium"
-                  className="ml-auto h-3.5 w-3.5 shrink-0"
-                />
-              )}
             </Link>
           );
         })}
