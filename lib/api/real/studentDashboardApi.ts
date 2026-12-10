@@ -1,4 +1,4 @@
-import { apiRequest, ApiError } from "@/lib/api/client";
+import { apiRequest, ApiError, isPremiumRequired } from "@/lib/api/client";
 import { avatarByGender, fetchCurrentUserApi } from "@/lib/api/authApi";
 import {
   asRec,
@@ -394,14 +394,18 @@ const extractLevel = (raw: unknown) => {
   return { level, label, exp };
 };
 
-const extractPoints = (raw: unknown): number =>
-  typeof raw === "number" || typeof raw === "string"
+// Untuk siswa non-premium backend mengirim poin/level bernilai null (key tetap
+// ada). Jangan diubah jadi 0 atau tampil sebagai "null": kembalikan null.
+const extractPoints = (raw: unknown): number | null => {
+  if (raw === null || raw === undefined) return null;
+  return typeof raw === "number" || typeof raw === "string"
     ? toNum(raw)
     : toNum(pick(raw, "total", "total_points", "points", "poin"));
+};
 
 const buildStudentSummary = (
   user: AuthenticatedUser,
-  points: number,
+  points: number | null,
   levelSource: unknown,
   rank = 0,
 ): StudentSummary => {
@@ -416,7 +420,7 @@ const buildStudentSummary = (
     schoolName: user.schoolName ?? "-",
     avatarUrl: avatarByGender(user.gender, user.avatarUrl),
     points,
-    exp: level.exp || points,
+    exp: level.exp || points || 0,
     level: level.level,
     levelLabel: level.label,
     rank,
@@ -746,14 +750,21 @@ export const realStudentDashboardApi: StudentDashboardApi = {
   async getProfile() {
     const [user, gamification] = await Promise.all([
       fetchCurrentUserApi(),
-      apiRequest<unknown>(ENDPOINTS.gamification),
+      // Siswa non-premium: 403 premium_required. Profil tetap tampil tanpa
+      // poin dan level (bukan galat).
+      apiRequest<unknown>(ENDPOINTS.gamification).catch((error) => {
+        if (isPremiumRequired(error)) return null;
+        throw error;
+      }),
     ]);
-    const gData = gamification.data;
+    const gData = gamification?.data;
     const level = pick(gData, "gamification_level", "level_info") ?? gData;
     return {
       student: buildStudentSummary(
         user,
-        extractPoints(pick(gData, "points", "total_points", "poin") ?? gData),
+        gData
+          ? extractPoints(pick(gData, "points", "total_points", "poin") ?? gData)
+          : null,
         level,
       ),
     };
