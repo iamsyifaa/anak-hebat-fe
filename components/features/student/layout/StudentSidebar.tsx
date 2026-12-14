@@ -8,6 +8,7 @@ import { usePremium } from "@/hook/usePremium";
 import {
   HiHome,
   HiOutlineLockClosed,
+  HiOutlineSparkles,
   HiOutlineBookOpen,
   HiOutlineChartBar,
   HiOutlineUser,
@@ -36,6 +37,12 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: HiOutlineChartBar,
     exact: false,
     premium: true,
+  },
+  {
+    href: "/dashboard/student/premium",
+    label: "Premium",
+    icon: HiOutlineSparkles,
+    exact: false,
   },
   {
     href: "/dashboard/student/profile",

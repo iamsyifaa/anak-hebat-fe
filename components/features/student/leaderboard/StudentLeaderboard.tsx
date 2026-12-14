@@ -10,6 +10,7 @@ import {
 } from "@/redux/features/student/leaderboard/leaderboardSlice";
 import { AppDispatch, RootState } from "@/redux/store";
 import { LeaderboardScope } from "@/lib/types/studentDashboard";
+import Link from "next/link";
 import PremiumLockedPanel from "@/components/features/premium/PremiumLockedPanel";
 
 function StudentLeaderboard() {
@@ -30,7 +31,19 @@ function StudentLeaderboard() {
 
   return (
     <StudentDashboardShell headerMode="profile-only">
-      {locked && <PremiumLockedPanel featureName="Papan Juara" />}
+      {locked && (
+        <PremiumLockedPanel
+          featureName="Papan Juara"
+          action={
+            <Link
+              href="/dashboard/student/premium"
+              className="inline-block rounded-2xl bg-[#3A72E3] px-5 py-3 text-sm font-black text-white shadow-md hover:bg-[#3268D5]"
+            >
+              Lihat paket premium
+            </Link>
+          }
+        />
+      )}
       {loading && !data && !locked && (
         <div className="grid min-h-[60vh] place-items-center text-base font-bold text-slate-500">
           Memuat papan juara...

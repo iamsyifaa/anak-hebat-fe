@@ -13,7 +13,10 @@ export const fetchProfile = createAsyncThunk("studentProfile/fetch", () =>
 const profileSlice = createSlice({
   name: "studentProfile",
   initialState,
-  reducers: {},
+  reducers: {
+    // Dipanggil setelah status premium berubah supaya profil dimuat ulang.
+    resetProfile: () => initialState,
+  },
   extraReducers: (builder) => {
     builder.addCase(fetchProfile.pending, (state) => {
       state.loading = true;
@@ -29,4 +32,5 @@ const profileSlice = createSlice({
     });
   },
 });
+export const { resetProfile } = profileSlice.actions;
 export default profileSlice.reducer;

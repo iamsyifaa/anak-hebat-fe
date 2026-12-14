@@ -32,6 +32,8 @@ const leaderboardSlice = createSlice({
     setScope: (state, action: PayloadAction<LeaderboardScope>) => {
       state.scope = action.payload;
     },
+    // Dipanggil setelah status premium berubah (mis. pembayaran berhasil).
+    resetLeaderboard: () => initialState,
   },
   extraReducers: (builder) => {
     builder.addCase(fetchLeaderboard.pending, (state) => {
@@ -55,5 +57,5 @@ const leaderboardSlice = createSlice({
     });
   },
 });
-export const { setScope } = leaderboardSlice.actions;
+export const { setScope, resetLeaderboard } = leaderboardSlice.actions;
 export default leaderboardSlice.reducer;
