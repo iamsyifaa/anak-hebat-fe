@@ -140,7 +140,8 @@ function PremiumReturnContent() {
         <p className="mt-1 text-sm text-slate-500">
           Pembayaranmu belum terkonfirmasi. Coba lagi beberapa menit lagi. Kalau
           kamu sudah membayar, premium akan aktif otomatis begitu pembayaran
-          terkonfirmasi.
+          terkonfirmasi. Jika tetap belum berubah, hubungi admin ANAKTUMBUH
+          dengan menyebut nomor pesanan{order?.id ? ` ${order.id}` : ""}.
         </p>
         <button type="button" onClick={recheck} className={linkBtn}>
           Periksa lagi
@@ -186,8 +187,12 @@ function PremiumReturnContent() {
           : "Pembayaran tidak berhasil"}
       </h2>
       <p className="mt-1 text-sm text-slate-500">
-        Tidak ada biaya yang dipotong untuk pesanan ini. Kamu bisa membuat
-        pesanan baru kapan saja.
+        Kamu bisa membuat pesanan baru kapan saja.
+      </p>
+      <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-left text-xs text-slate-500">
+        Jika uang sudah terpotong tetapi status belum berubah, tunggu beberapa
+        menit lalu muat ulang halaman. Jika tetap sama, hubungi admin
+        ANAKTUMBUH dengan menyebut nomor pesanan{order?.id ? ` ${order.id}` : ""}.
       </p>
       <Link href="/dashboard/student/premium" className={linkBtn}>
         Buat pesanan baru
